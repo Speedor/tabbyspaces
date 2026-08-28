@@ -1,35 +1,35 @@
 ---
-name: Bug report
-about: Something broken? Report it here.
+name: Bug 报告
+about: 发现问题了？在这里报告。
 title: ''
 labels: bug
 assignees: ''
 ---
 
-## What happened
+## 发生了什么
 
-Describe the bug. Be specific.
+描述 bug。请尽量具体。
 
-## Steps to reproduce
+## 复现步骤
 
 1.
 2.
 3.
 
-## Expected behavior
+## 期望行为
 
-What should have happened instead.
+本来应该发生什么。
 
-## Environment
+## 环境
 
-- OS:
-- Tabby version:
-- TabbySpaces version:
+- 操作系统：
+- Tabby 版本：
+- TabbySpaces 版本：
 
-## Screenshots
+## 截图
 
-If applicable.
+如有请附上。
 
-## Additional context
+## 其他信息
 
-Anything else relevant.
+其他相关内容。

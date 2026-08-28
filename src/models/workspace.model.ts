@@ -82,7 +82,6 @@ export interface Workspace {
   color?: string
   background?: WorkspaceBackground
   root: WorkspaceSplit
-  launchOnStartup?: boolean
 }
 
 // Preset backgrounds for quick selection
@@ -184,7 +183,6 @@ export function createDefaultWorkspace(name: string = ''): Workspace {
     icon: getRandomIcon(),
     color: getRandomColor(),
     root: createDefaultSplit(),
-    launchOnStartup: false,
   }
 }
 

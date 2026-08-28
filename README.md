@@ -1,76 +1,65 @@
 # TabbySpaces
 
-Visual workspace editor for [Tabby](https://tabby.sh). Create split-layout terminal workspaces without touching config files.
+[Tabby](https://tabby.sh) 的可视化工作区编辑器。无需改动配置文件即可创建分屏布局的终端工作区。
 
-![Workspace Editor](screenshots/editor.png)
+## 功能特性
 
-## Features
+- **可视化分屏编辑器** - 内联设计布局，不用弹窗。支持水平/垂直分割、任意深度嵌套
+- **布局工具栏** - 选中窗格后，用工具栏按钮分割、添加相邻窗格或删除
+- **逐窗格配置** - 为每个窗格设置 profile、工作目录和启动命令
+- **一键启动** - 从工具栏下拉菜单即时打开工作区
+- **任意 Shell** - 支持 Bash、Zsh、PowerShell、Nushell、cmd、WSL 以及 Tabby 支持的所有 Shell
 
-- **Visual split editor** - Design layouts inline, not in modal dialogs. Split horizontally, vertically, nest to any depth
-- **Layout toolbar** - Select a pane, then split, add adjacent panes, or delete with toolbar buttons
-- **Per-pane configuration** - Set profile, working directory, and startup command for each pane
-- **One-click launch** - Open workspaces instantly from the toolbar dropdown
-- **Launch on startup** - Auto-open multiple workspaces when Tabby starts
-- **Any shell** - Works with Bash, Zsh, PowerShell, Nushell, cmd, WSL, and any other shell Tabby supports
+## 关于本项目
 
-## About this project
+本项目是 Igor Halilovic 的 [tabbyspaces](https://github.com/halilc4/tabbyspaces) 的 fork，以新的包名发布。原插件由 [Claude Code](https://claude.ai/code) 构建。
 
-This plugin was written 100% by [Claude Code](https://claude.ai/code).
+## 安装
 
-Igor Halilovic had the idea and provided product direction. He hates Angular so much (19 years of web dev, wrote his own TypeScript framework) that he didn't look at this code. Not once. He told Claude Code what he wanted, Claude Code built it.
+**通过 Tabby 插件管理器：**
+设置 > 插件 > 搜索 "tabbyspaces" > 安装
 
-Human provides the *what* and *why*. AI handles the *how*.
-
-Here's the fun part: to test this plugin, we built [tabby-mcp](https://github.com/halilc4/tabby-mcp) - an MCP server that lets Claude Code interact with Tabby via CDP. So the AI that built TabbySpaces can now test it too. Full circle.
-
-## Install
-
-**From Tabby Plugin Manager:**
-Settings > Plugins > Search "tabbyspaces" > Install
-
-**Manual:**
+**手动安装：**
 ```bash
-cd ~/.config/tabby/plugins  # or %APPDATA%\tabby\plugins on Windows
-npm install tabby-tabbyspaces
+cd ~/.config/tabby/plugins  # Windows 下为 %APPDATA%\tabby\plugins
+npm install tabby-tabbyspaces-zh
 ```
 
-Restart Tabby after installation.
+安装后重启 Tabby。
 
-## Quick Start
+## 快速上手
 
-1. **Open settings** - Settings > TabbySpaces
-2. **Create workspace** - Click "New Workspace", name it
-3. **Design layout** - Click a pane to select it, use toolbar to split (horizontal/vertical)
-4. **Configure panes** - Click a pane (or use its context menu) to set profile, cwd, startup command
-5. **Save and launch** - Save changes, then click "Open" or use the toolbar dropdown
+1. **打开设置** - 设置 > TabbySpaces
+2. **创建工作区** - 点击 "New Workspace"，命名
+3. **设计布局** - 点击窗格选中它，用工具栏分割（水平/垂直）
+4. **配置窗格** - 点击窗格（或使用右键菜单）设置 profile、cwd、启动命令
+5. **保存并启动** - 保存更改，点击 "Open" 或使用工具栏下拉菜单
 
-![Split Layout Editor](screenshots/workspace-editor.png)
+## 路线图
 
-## Roadmap
+- 快速切换工作区的快捷键
+- 窗格预设（保存常用配置，快速添加）
+- 在编辑器中调整窗格大小（调整分割比例）
+- 拖拽窗格（通过拖动重新组织布局）
 
-- Hotkey support for quick workspace switching
-- Pane presets (saved configurations for quick adding)
-- Resize panes in editor (adjust split ratios)
-- Drag and drop panes (reorganize layout by dragging)
+## 技术栈
 
-## Tech
-
-- Angular 15 (Tabby's framework)
+- Angular 15（Tabby 的框架）
 - TypeScript 4.9
 - Webpack 5
-- Pug templates, SCSS styles
+- Pug 模板、SCSS 样式
 
-## Community
+## 社区
 
-- [Discussions](https://github.com/halilc4/tabbyspaces/discussions) - Questions, ideas, show your setup
-- [Issues](https://github.com/halilc4/tabbyspaces/issues) - Bug reports
+- [Discussions](https://github.com/hucc1995/tabbyspaces/discussions) - 提问、想法、展示你的配置
+- [Issues](https://github.com/hucc1995/tabbyspaces/issues) - Bug 报告
 
-## Contributing
+## 贡献
 
-PRs welcome! See [CONTRIBUTING.md](CONTRIBUTING.md) for setup instructions.
+欢迎 PR！环境搭建见 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
-All PRs go to the `dev` branch. CI checks the build automatically.
+所有 PR 提交到 `main`。CI 会自动检查构建。
 
-## License
+## 许可证
 
 MIT

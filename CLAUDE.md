@@ -1,83 +1,77 @@
 # TabbySpaces
 
-Visual split-layout workspace editor for Tabby.
+Tabby 的可视化分屏布局工作区编辑器。
 
-## Git Workflow
+## Git 工作流
 
-- **main** - Stable releases only. Do not commit directly.
-- **dev** - Active development. All work happens here.
+所有工作直接在 `main` 分支上进行。
 
 ```bash
-# Normal workflow
-git checkout dev        # Work on dev
-# ... make changes ...
+# 修改代码
 git commit
 
-# Release workflow
-git checkout main
-git merge dev
+# 发布流程
 git tag v0.x.0
+git push origin main
 git push --tags
-git checkout dev        # Back to work
 ```
 
-## Tech Stack
+## 技术栈
 
-- **Framework**: Angular 15 (Tabby uses Angular 15)
-- **Language**: TypeScript 4.9
-- **Templates**: Pug (.pug)
-- **Styles**: SCSS
-- **Build**: Webpack 5
+- **框架**: Angular 15（Tabby 使用 Angular 15）
+- **语言**: TypeScript 4.9
+- **模板**: Pug (.pug)
+- **样式**: SCSS
+- **构建**: Webpack 5
 
-## Structure
+## 目录结构
 
 ```
 src/
-├── index.ts                 # NgModule entry point
-├── build-config.ts          # Build-time constants (CONFIG_KEY, DISPLAY_NAME)
-├── models/                  # TypeScript interfaces
+├── index.ts                 # NgModule 入口
+├── build-config.ts          # 构建时常量（CONFIG_KEY、DISPLAY_NAME）
+├── models/                  # TypeScript 接口
 │   └── workspace.model.ts
-├── services/                # Business logic
+├── services/                # 业务逻辑
 │   ├── workspaceEditor.service.ts
 │   └── startupCommand.service.ts
-├── providers/               # Tabby config/settings/toolbar providers
+├── providers/               # Tabby 配置/设置/工具栏 providers
 │   ├── config.provider.ts
 │   ├── settings.provider.ts
 │   └── toolbar.provider.ts
-├── styles/                  # Shared SCSS (modular DRY)
-│   ├── _variables.scss      # Spacing, radius, colors, z-index
-│   └── _mixins.scss         # Reusable patterns
-└── components/              # Angular components (.ts, .pug, .scss)
-    ├── workspaceList        # Main settings UI
-    ├── workspaceEditor      # Single workspace editor
-    ├── paneEditor           # Pane configuration
-    └── splitPreview         # Visual split preview
+├── styles/                  # 共享 SCSS（模块化 DRY）
+│   ├── _variables.scss      # 间距、圆角、颜色、z-index
+│   └── _mixins.scss         # 可复用模式
+└── components/              # Angular 组件（.ts、.pug、.scss）
+    ├── workspaceList        # 设置主界面
+    ├── workspaceEditor      # 单个工作区编辑器
+    ├── paneEditor           # 窗格配置
+    └── splitPreview         # 可视化分屏预览
 ```
 
-## Styles
+## 样式
 
-Modular DRY SCSS architecture. All components load shared styles via `@use '../styles/index' as *;`.
+模块化 DRY SCSS 架构。所有组件通过 `@use '../styles/index' as *;` 加载共享样式。
 
-- **Variables**: `$spacing-*`, `$radius-*`, `$color-*`, `$z-*`, `$transition-*`
-- **Mixins**: Layout, form, card, and button patterns. See `src/styles/_mixins.scss` for the available mixins.
-- **Theming**: Uses Tabby's `--theme-*` CSS variables
+- **变量**: `$spacing-*`、`$radius-*`、`$color-*`、`$z-*`、`$transition-*`
+- **Mixins**: 布局、表单、卡片和按钮模式。可用 mixin 见 `src/styles/_mixins.scss`。
+- **主题**: 使用 Tabby 的 `--theme-*` CSS 变量
 
-See `docs/DESIGN.md` for details.
+详情见 `docs/DESIGN.md`。
 
-## Build
+## 构建
 
 ```bash
-npm install            # .npmrc has legacy-peer-deps=true
-npm run build          # Production build → dist/
-npm run build:dev      # Dev build → dist-dev/ (isolated package)
-npm run watch:dev      # Watch mode for dev build
+npm install            # .npmrc 中有 legacy-peer-deps=true
+npm run build          # 生产构建 → dist/
+npm run watch          # 监听模式 - 文件变更时重新构建 dist/
 ```
 
-Debug: `Ctrl+Shift+I` in Tabby opens DevTools.
+调试：在 Tabby 中按 `Ctrl+Shift+I` 打开 DevTools。
 
-## Tabby Plugin Patterns
+## Tabby 插件模式
 
-### package.json (required)
+### package.json（必需）
 ```json
 {
   "keywords": ["tabby", "tabby-plugin"],
@@ -109,7 +103,7 @@ export class MySettingsProvider extends SettingsTabProvider {
 }
 ```
 
-### Module Registration
+### 模块注册
 ```typescript
 @NgModule({
   providers: [
@@ -120,221 +114,125 @@ export class MySettingsProvider extends SettingsTabProvider {
 export default class MyModule {}
 ```
 
-## Data Model
+## 数据模型
 
-- `Workspace` - Main object with name, icon, color, root split, launchOnStartup
-- `WorkspaceSplit` - Recursive structure with orientation, ratios, children
-- `WorkspacePane` - Leaf node with profileId (reference to existing Tabby profile), cwd, startupCommand, title
+- `Workspace` - 主对象，包含 name、icon、color、根分割节点
+- `WorkspaceSplit` - 递归结构，包含 orientation、ratios、children
+- `WorkspacePane` - 叶子节点，包含 profileId（引用现有 Tabby profile）、cwd、startupCommand、title
 
-### Workspace Fields
-| Field | Type | Description |
+### Workspace 字段
+| 字段 | 类型 | 说明 |
 |-------|------|-------------|
 | `id` | string | UUID |
-| `name` | string | Display name |
-| `icon` | string | FontAwesome icon name (without fa- prefix) |
-| `color` | string | Hex color |
-| `root` | WorkspaceSplit | Root split node |
-| `launchOnStartup` | boolean | Auto-open when Tabby starts (multiple allowed) |
+| `name` | string | 显示名称 |
+| `icon` | string | FontAwesome 图标名（不带 fa- 前缀） |
+| `color` | string | 十六进制颜色 |
+| `root` | WorkspaceSplit | 根分割节点 |
 
-## Architecture
+## 架构
 
-### Storage
-Plugin stores workspaces in `config.store.tabbyspaces.workspaces`. No profiles are generated in `config.store.profiles`.
+### 存储
+插件将工作区存储在 `config.store.tabbyspaces.workspaces`。不会在 `config.store.profiles` 中生成任何 profile。
 
-### Opening Workspaces
-1. Generate temporary `split-layout` recovery token from workspace model (includes `options.cwd`)
-2. Open via `ProfilesService.openNewTabForProfile()`
-3. `StartupCommandService` listens for `tabOpened$` events
-4. Match terminal tabs by pane ID (passed via `tabCustomTitle`)
-5. Send startup command via `sendInput()` (if defined)
+### 打开工作区
+1. 从工作区模型生成临时 `split-layout` 恢复令牌（包含 `options.cwd`）
+2. 通过 `ProfilesService.openNewTabForProfile()` 打开
+3. `StartupCommandService` 监听 `tabOpened$` 事件
+4. 通过窗格 ID 匹配终端标签页（经 `tabCustomTitle` 传递）
+5. 通过 `sendInput()` 发送启动命令（如果定义了）
 
-### CWD Handling
-CWD is set via native `options.cwd` in the recovery token. The shell spawns directly in the target directory - no visible `cd` commands.
+### CWD 处理
+CWD 通过恢复令牌中的原生 `options.cwd` 设置。Shell 直接在目标目录中启动，没有可见的 `cd` 命令。
 
-### Profile Support
-Plugin supports both user-defined profiles (`type: 'local'`) and built-in shells (`type: 'local:cmd'`, `'local:powershell'`, `'local:wsl'`, etc.). Profile lookup uses a two-stage approach:
-1. First checks user profiles in `config.store.profiles`
-2. Falls back to cached profiles from `profilesService.getProfiles()` (includes built-ins)
+### Profile 支持
+插件同时支持用户自定义 profile（`type: 'local'`）和内置 Shell（`type: 'local:cmd'`、`'local:powershell'`、`'local:wsl'` 等）。Profile 查找分两步：
+1. 先检查 `config.store.profiles` 中的用户 profile
+2. 回退到 `profilesService.getProfiles()` 缓存的 profile（包含内置 Shell）
 
-### Launch on Startup
-Workspaces with `launchOnStartup: true` are automatically opened when Tabby starts. Multiple workspaces can be marked. Logic is in `toolbar.provider.ts` constructor with 500ms delay to ensure Tabby is ready.
+### 迁移
+`cleanupOrphanedProfiles()` 清理旧版本插件遗留的 profile（前缀 `split-layout:tabbyspaces:`）。
 
-### Migration
-`cleanupOrphanedProfiles()` removes any leftover profiles from previous plugin versions (prefix `split-layout:tabbyspaces:`).
-
-## References
+## 参考资料
 
 - tabby-workspace-manager: https://github.com/composer404/tabby-workspace-manager
 - tabby-clippy: https://github.com/Eugeny/tabby-clippy
-- Tabby docs: https://docs.tabby.sh/
+- Tabby 文档: https://docs.tabby.sh/
 
-## Installation
+## 安装
 
-### Plugin folder locations
+### 插件目录位置
 ```
 Windows:  %APPDATA%\tabby\plugins
 macOS:    ~/Library/Application Support/tabby/plugins
 Linux:    ~/.config/tabby/plugins
 ```
 
-### Production install
+### 安装
 ```bash
-# Via Tabby Plugin Manager (Settings → Plugins → search "tabbyspaces")
-# Or via npm:
+# 通过 Tabby 插件管理器（设置 → 插件 → 搜索 "tabbyspaces"）
+# 或通过 npm：
 cd <plugins-folder>
-npm install tabby-tabbyspaces
+npm install tabby-tabbyspaces-zh
 ```
 
-### Production uninstall
+### 卸载
 ```bash
-# Via Tabby Plugin Manager
-# Or via npm:
+# 通过 Tabby 插件管理器
+# 或通过 npm：
 cd <plugins-folder>
-npm uninstall tabby-tabbyspaces
+npm uninstall tabby-tabbyspaces-zh
 ```
 
-## Development
+## 开发
 
-### Dev install (once)
+### 本地安装（一次）
 ```bash
-npm run build:dev
-cd %APPDATA%\tabby\plugins
-npm install "<path-to-repo>/dist-dev"
-# Restart Tabby
+npm run build
+cd <plugins-folder>   # 位置见"安装"一节
+npm install "<仓库路径>/dist"
+# 重启 Tabby
 ```
 
-### Dev uninstall
+### 工作流
 ```bash
-cd %APPDATA%\tabby\plugins
-npm uninstall tabby-tabbyspaces-dev
-# Restart Tabby
+npm run build     # 重新构建
+npm run watch     # 监听模式 - 文件变更时重新构建 dist/
+# 每次重新构建后重启 Tabby
 ```
 
-### Dev workflow (after install)
-```bash
-npm run build:dev   # Rebuild
-npm run watch:dev   # Watch mode - rebuilds on file changes
-# Restart Tabby after each rebuild
-```
+npm 会为本地包创建符号链接，所以每次构建立即生效。
 
-npm creates symlinks for local packages, so each build is immediately available.
+注意：从 `dist/` 安装会替换 npm registry 上的版本。要切回已发布版本，在插件目录运行 `npm install tabby-tabbyspaces-zh`。
 
-### Dev vs Prod Isolation
+## Angular 变更检测
 
-| | Prod | Dev |
-|---|---|---|
-| Package | `tabby-tabbyspaces` | `tabby-tabbyspaces-dev` |
-| Config | `config.store.tabbyspaces` | `config.store.tabbyspaces_dev` |
-| Display | "TabbySpaces" | "TabbySpaces DEV" |
-| Toolbar icon | Grid (4 squares) | ⚡ Bolt |
-| Settings icon | `th-large` | `bolt` |
+**关键**：不要在接收被 mutate（原地修改）对象的组件上使用 `OnPush` 策略。
 
-Both plugins can be installed simultaneously.
+### 规则
+- 如果父组件 mutate 对象而不是创建新引用，**不要使用 `OnPush`**
+- Angular 默认策略会自动检测所有变更
+- `OnPush` 只适用于只发出事件、没有本地状态的叶子组件
 
-## CDP Debugging (via tabby-mcp)
+### 原因
+- `OnPush` 只在 `@Input` 引用变化时刷新视图
+- 对象 mutation（如 `workspace.root.children.push()`）不会改变引用
+- 没有新引用，Angular 就不知道需要重新渲染
 
-Automatizovan način za testiranje plugina kroz Chrome DevTools Protocol.
+### 本项目中的组件
+- `workspaceEditor` - **默认 CD**（会 mutate workspace）
+- `workspaceList` - **默认 CD**（异步操作使用 `detectChanges()`）
+- `splitPreview` - **默认 CD**（接收被 mutate 的对象）
+- `paneEditor` - 可以用 `OnPush`（只发出事件，没有 mutation）
 
-### Workflow
-1. **Pokreni Tabby** sa remote debugging:
-   ```bash
-   cmd.exe /c start "" "C:\Program Files (x86)\Tabby\Tabby.exe" --remote-debugging-port=9222
-   ```
-2. **Izlistaj targets** sa `mcp__tabby__list_targets`
-3. **Identifikuj target** - oba imaju isti URL, ali:
-   - Target 0 = Tvoj radni Tabby (Claude Code session)
-   - Target 1 = Debug Tabby instance (pokrenut sa --remote-debugging-port)
-4. **Debug** sa `query`, `execute_js`, `screenshot`
+## 已知问题
 
-**VAŽNO:** Debug-uj NOVI Tabby instance (target 1), ne onaj u kojem radiš!
-
-### MCP Tools
-| Tool | Opis |
-|------|------|
-| `mcp__tabby__list_targets` | Lista CDP targets sa index, title, URL, WebSocket |
-| `mcp__tabby__query` | CSS selector → lista elemenata |
-| `mcp__tabby__execute_js` | Izvrši JS (fresh scope, async/await support) |
-| `mcp__tabby__screenshot` | Screenshot Tabby prozora |
-
-### Identifikacija DEV verzije
-
-DEV verzija ima ⚡ bolt ikonicu (umesto grid-a):
-- **Toolbar**: SVG bolt ikonica u gornjem desnom uglu
-- **Settings sidebar**: FontAwesome `fa-bolt` pored "TabbySpaces DEV"
-
-```javascript
-// Proveri da li je DEV verzija aktivna u settings
-document.querySelector('.nav-link .fa-bolt')  // DEV
-document.querySelector('.nav-link .fa-th-large')  // PROD
-```
-
-### CSS Selektori Reference
-
-| Selektor | Element |
-|----------|---------|
-| `.preview-pane` | Pane u split preview-u |
-| `.preview-pane.selected` | Selektovan pane |
-| `.toolbar-btn` | Toolbar dugmad |
-| `.toolbar-btn[title="Edit pane"]` | Specifično dugme po title-u |
-| `.pane-editor-modal` | Edit pane modal |
-| `.context-menu` | Context menu (desni klik) |
-| `.workspace-item` | Workspace u listi |
-| `.nav-link .fa-bolt` | DEV settings tab ikonica |
-| `.nav-link .fa-th-large` | PROD settings tab ikonica |
-
-### Primeri
-```javascript
-// Query elemente
-mcp__tabby__query(target: 1, selector: '.preview-pane')
-
-// Klikni na pane i proveri toolbar
-document.querySelectorAll('.preview-pane')[0].click();
-return Array.from(document.querySelectorAll('.toolbar-btn'))
-  .map(b => ({title: b.title, disabled: b.disabled}));
-
-// Split pane i vrati novi count
-const before = document.querySelectorAll('.preview-pane').length;
-document.querySelectorAll('.preview-pane')[0].click();
-document.querySelector('.toolbar-btn[title="Split Horizontal"]').click();
-return { before, after: document.querySelectorAll('.preview-pane').length };
-
-// Async primer - sačekaj Angular change detection
-document.querySelectorAll('.preview-pane')[0].click();
-await new Promise(r => setTimeout(r, 100));
-return document.querySelectorAll('.preview-pane.selected').length;
-```
-
-## Angular Change Detection
-
-**KRITIČNO**: NE koristi `OnPush` strategiju na komponentama koje primaju mutirane objekte.
-
-### Pravilo
-- **NE koristi `OnPush`** ako parent komponenta mutira objekte umesto da kreira nove reference
-- Angular default strategija automatski detektuje sve promene
-- `OnPush` je samo za leaf komponente koje emituju events bez lokalnog state-a
-
-### Zašto
-- `OnPush` osvežava view samo kada se `@Input` referenca promeni
-- Mutacija objekta (npr. `workspace.root.children.push()`) NE menja referencu
-- Bez nove reference, Angular ne zna da treba re-renderovati
-
-### Komponente u ovom projektu
-- `workspaceEditor` - **default CD** (mutira workspace)
-- `workspaceList` - **default CD** (koristi `detectChanges()` za async operacije)
-- `splitPreview` - **default CD** (prima mutirane objekte)
-- `paneEditor` - može biti `OnPush` (samo emituje, nema mutacija)
-
-## Known Issues
-
-### YAML escape sequences in config.yaml
-If a base profile in Tabby config uses double-quoted strings with wrong escape sequences (e.g., `\t` instead of `\\t`), shell detection will fail and CWD commands may not work correctly.
+### config.yaml 中的 YAML 转义序列
+如果 Tabby 配置中的基础 profile 使用了双引号字符串且转义序列有误（如 `\t` 而不是 `\\t`），Shell 检测会失败，CWD 命令可能无法正常工作。
 
 ```yaml
-# WRONG - \t becomes TAB character
+# 错误 - \t 会变成 TAB 字符
 command: "C:\\Users\\...\\Program\ts\\nu\\bin\\nu.exe"
 
-# CORRECT - unquoted string
+# 正确 - 不加引号
 command: C:\Users\...\Programs\nu\bin\nu.exe
 ```
-
-

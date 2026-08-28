@@ -1,91 +1,33 @@
-# Release Workflow
+# 发布流程
 
-## Trenutno stanje
-- **Dev branch**: 15 commit-a ispred main-a
-- **Verzija**: 0.0.1
-- **Tagovi**: Nema
-- **PROD instalacija**: Lokalni symlink (za testiranje)
-- **Status**: U toku testiranja (2026-01-13)
+所有工作直接在 `main` 分支上进行。推送版本标签（`v*`）会触发 CI（`.github/workflows/release.yml`）自动构建插件并发布到 npm（需要配置 `NPM_TOKEN` secret）。
 
-## Instalacije u Tabby plugins
-```json
-// %APPDATA%\tabby\plugins\package.json
-{
-  "dependencies": {
-    "tabby-tabbyspaces": "file:../../../../tabbyspaces/dist",  // LOKALNI SYMLINK (za testiranje)
-    "tabby-tabbyspaces-dev": "file:../../../../tabbyspaces/dist-dev"
-  }
-}
-```
-
-| Verzija | Config key | Ikonica | Update |
-|---------|------------|---------|--------|
-| PROD | `tabbyspaces` | Grid (`th-large`) | `npm run build` + restart |
-| DEV | `tabbyspaces_dev` | Bolt (`bolt`) | `npm run build:dev` + restart |
-
-## Testiranje (ručno)
-
-### Funkcionalnosti za testirati
-- [x] Plugin se pojavljuje u Settings sidebar (ikonica `th-large`, ne `bolt`)
-- [x] Toolbar dugme (grid ikonica)
-- [x] Kreiranje novog workspace-a
-- [x] Split layout editing (horizontal/vertical)
-- [x] Pane selection i editing
-- [x] Startup command
-- [x] Launch on startup
-- [x] Čuvanje u `config.store.tabbyspaces`
-
-### Install/Uninstall
-- [x] Uninstall PROD (`npm uninstall tabby-tabbyspaces`)
-- [x] Install lokalni symlink (`npm install dist`)
-- [x] Reinstall sa npm registry (`npm install tabby-tabbyspaces`)
-
-### Napomene iz testiranja
-- Na prvi pogled funkcionalno radi
-- (dodaj napomene tokom testiranja)
-
-### Iterativno testiranje
-```bash
-# Napravi promenu → build → restart Tabby
-npm run build
-```
-
-## Release (kad bude spremno)
+## 步骤
 
 ```bash
-# 1. Bump verziju u package.json (npr. "0.1.0")
+# 1. 在 package.json 中升级版本号（如 "0.3.0"）
 
-# 2. Final build
+# 2. 最终构建
 npm run build
 
-# 3. Commit
+# 3. 提交
 git add package.json
-git commit -m "Bump version to 0.1.0"
+git commit -m "Bump version to 0.3.0"
 
-# 4. Merge u main
-git checkout main
-git merge dev
+# 4. 打标签
+git tag v0.3.0
 
-# 5. Tag
-git tag v0.1.0
-
-# 6. Push
+# 5. 推送（触发 npm 发布工作流）
 git push origin main
 git push --tags
-
-# 7. Publish na npm
-cd dist
-npm publish
-
-# 8. Vrati se na dev
-git checkout dev
 ```
 
-## Posle testiranja (opciono)
+## 手动发布（备用）
 
-Vrati PROD na npm registry verziju:
+如果工作流被禁用，可以从构建好的 `dist/` 手动发布：
+
 ```bash
-cd %APPDATA%\tabby\plugins
-npm uninstall tabby-tabbyspaces
-npm install tabby-tabbyspaces
+npm run build
+cd dist
+npm publish --access public
 ```

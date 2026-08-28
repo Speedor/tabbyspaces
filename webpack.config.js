@@ -1,7 +1,7 @@
 const path = require('path')
 const webpack = require('webpack')
 
-module.exports = (env = {}) => ({
+module.exports = {
   target: 'node',
   entry: './src/index.ts',
   context: __dirname,
@@ -54,9 +54,8 @@ module.exports = (env = {}) => ({
   ],
   plugins: [
     new webpack.DefinePlugin({
-      __CONFIG_KEY__: JSON.stringify(env.dev ? 'tabbyspaces_dev' : 'tabbyspaces'),
-      __DISPLAY_NAME__: JSON.stringify(env.dev ? 'TabbySpaces DEV' : 'TabbySpaces'),
-      __IS_DEV__: env.dev ? 'true' : 'false',
+      __CONFIG_KEY__: JSON.stringify('tabbyspaces'),
+      __DISPLAY_NAME__: JSON.stringify('TabbySpaces'),
     }),
   ],
-})
+}

@@ -1,5 +1,5 @@
 {
-  "name": "tabby-tabbyspaces",
+  "name": "tabby-tabbyspaces-zh",
   "version": "0.2.7",
   "description": "Workspaces for Tabby - Visual split-layout workspace editor",
   "keywords": [
@@ -11,9 +11,7 @@
   "typings": "dist/index.d.ts",
   "scripts": {
     "build": "node scripts/build-prod.js",
-    "build:dev": "node scripts/build-dev.js",
-    "watch": "webpack --mode development --watch",
-    "watch:dev": "webpack --mode development --watch --env dev --output-path dist-dev"
+    "watch": "webpack --mode development --watch"
   },
   "peerDependencies": {
     "@angular/common": "^15.0.0",
@@ -55,11 +53,11 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/halilc4/tabbyspaces.git"
+    "url": "git+https://github.com/hucc1995/tabbyspaces.git"
   },
-  "homepage": "https://github.com/halilc4/tabbyspaces#readme",
+  "homepage": "https://github.com/hucc1995/tabbyspaces#readme",
   "bugs": {
-    "url": "https://github.com/halilc4/tabbyspaces/issues"
+    "url": "https://github.com/hucc1995/tabbyspaces/issues"
   },
   "tabbyPlugin": {
     "name": "tabbyspaces",

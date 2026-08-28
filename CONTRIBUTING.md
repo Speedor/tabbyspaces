@@ -1,66 +1,66 @@
-# Contributing
+# 贡献指南
 
-You want to contribute to an Angular project? Respect.
+想给 Angular 项目做贡献？佩服。
 
-## Before you start
+## 开始之前
 
-Read [CLAUDE.md](CLAUDE.md). It has the technical context: data model, Tabby plugin patterns, known issues.
+阅读 [CLAUDE.md](CLAUDE.md)。里面有技术背景：数据模型、Tabby 插件模式、已知问题。
 
-## Setup
+## 环境搭建
 
 ```bash
-git clone https://github.com/halilc4/tabbyspaces.git
+git clone https://github.com/hucc1995/tabbyspaces.git
 cd tabbyspaces
 npm install
-npm run build:dev
+npm run build
 ```
 
-Install the dev build in Tabby:
+在 Tabby 中安装本地构建：
 ```bash
 cd %APPDATA%\tabby\plugins   # Windows
 cd ~/.config/tabby/plugins    # Linux
 cd ~/Library/Application\ Support/tabby/plugins  # macOS
 
-npm install "<path-to-repo>/dist-dev"
+npm install "<仓库路径>/dist"
 ```
 
-Restart Tabby. You should see "TabbySpaces DEV" in Settings.
+重启 Tabby。在设置中应该能看到 "TabbySpaces"。
 
-## Development workflow
+## 开发工作流
 
 ```bash
-npm run build:dev   # rebuild
-# restart Tabby to see changes
+npm run build   # 重新构建
+# 重启 Tabby 查看变更
 ```
 
-No hot reload. Tabby doesn't support it for plugins. Restart after each build.
+不支持热重载。Tabby 对插件不提供此功能。每次构建后需要重启。
 
-## What we need
+## 需要的帮助
 
-- Bug fixes (check Issues)
-- UX improvements
-- Better split layout manipulation
-- Drag & drop support
-- Import/export workspaces
+- Bug 修复（查看 Issues）
+- UX 改进
+- 更好的分屏布局操作
+- 拖拽支持
+- 工作区导入/导出
 
-## Pull requests
+## Pull Request
 
-1. Fork the repo
-2. Create a branch (`git checkout -b fix/thing`)
-3. Make your changes
-4. Test manually in Tabby
-5. Submit PR **to the `dev` branch** (not `main`)
+1. Fork 本仓库
+2. 创建分支（`git checkout -b fix/thing`）
+3. 修改代码
+4. 在 Tabby 中手动测试
+5. 提交 PR **到 `main`**
 
-CI will check that your code builds. `main` is for releases only.
+CI 会检查代码能否构建。
 
-No strict commit message format. Just be clear about what you changed and why.
+没有严格的 commit message 格式。说清楚改了什么、为什么改就行。
 
-## Code style
+## 代码风格
 
-- TypeScript, strongly typed
-- No `any` unless absolutely necessary
-- Keep it simple - this isn't enterprise software
+- TypeScript，强类型
+- 非必要不用 `any`
+- 保持简单 - 这不是企业级软件
 
-## Questions?
+## 有问题？
 
-Open an issue. Don't overthink it.
+提一个 issue。别想太多。

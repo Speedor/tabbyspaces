@@ -1,19 +1,19 @@
-# Design System
+# 设计系统
 
-TabbySpaces uses a modular DRY SCSS architecture.
+TabbySpaces 使用模块化 DRY SCSS 架构。
 
-## Structure
+## 结构
 
 ```
 src/styles/
-├── _index.scss      # Entry point (imports all)
-├── _variables.scss  # Spacing, radius, colors, z-index, transitions
-└── _mixins.scss     # Reusable patterns (flex, inputs, buttons, overlays)
+├── _index.scss      # 入口（导入所有文件）
+├── _variables.scss  # 间距、圆角、颜色、z-index、过渡
+└── _mixins.scss     # 可复用模式（flex、输入框、按钮、遮罩）
 ```
 
-## Usage
+## 用法
 
-All component SCSS files import shared styles:
+所有组件 SCSS 文件导入共享样式：
 
 ```scss
 @use '../styles/index' as *;
@@ -25,33 +25,33 @@ All component SCSS files import shared styles:
 }
 ```
 
-## Variables
+## 变量
 
 @src/styles/_variables.scss
 
 ## Mixins
 
-Key mixins available:
+可用的主要 mixin：
 
-| Mixin | Purpose |
+| Mixin | 用途 |
 |-------|---------|
-| `flex-center` | Center content with flexbox |
-| `form-input($bg)` | Styled input field with focus state |
-| `form-label` | Uppercase compact label (S1 design) |
-| `toolbar-btn` | Small toolbar button with hover state |
-| `btn-success` | Green success button |
-| `btn-base` | Base button styling with flex layout |
-| `btn-ghost` | Ghost button with border |
-| `btn-primary` | Primary button with theme color |
-| `icon-btn-sm($size)` | Small icon button with border |
-| `full-overlay($z)` | Fixed fullscreen overlay |
-| `dropdown-panel` | Dropdown with border/shadow |
-| `text-ellipsis` | Truncate text with ellipsis |
+| `flex-center` | 用 flexbox 居中内容 |
+| `form-input($bg)` | 带焦点状态的样式化输入框 |
+| `form-label` | 大写紧凑标签（S1 设计） |
+| `toolbar-btn` | 带悬停状态的小型工具栏按钮 |
+| `btn-success` | 绿色成功按钮 |
+| `btn-base` | 基础按钮样式，flex 布局 |
+| `btn-ghost` | 带边框的幽灵按钮 |
+| `btn-primary` | 主题色主按钮 |
+| `icon-btn-sm($size)` | 带边框的小图标按钮 |
+| `full-overlay($z)` | 固定全屏遮罩 |
+| `dropdown-panel` | 带边框/阴影的下拉面板 |
+| `text-ellipsis` | 截断文本并显示省略号 |
 
-## Theming
+## 主题
 
-Plugin uses Tabby's CSS custom properties (`--theme-*`) for automatic theme support:
-- `--theme-bg`, `--theme-bg-more`, `--theme-bg-more-more`
-- `--theme-fg`, `--theme-fg-more`
-- `--theme-border`, `--theme-primary`
-- `--theme-success`, `--theme-danger`
+插件使用 Tabby 的 CSS 自定义属性（`--theme-*`）自动适配主题：
+- `--theme-bg`、`--theme-bg-more`、`--theme-bg-more-more`
+- `--theme-fg`、`--theme-fg-more`
+- `--theme-border`、`--theme-primary`
+- `--theme-success`、`--theme-danger`

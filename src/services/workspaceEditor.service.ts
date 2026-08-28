@@ -284,7 +284,6 @@ export class WorkspaceEditorService {
     const clone = deepClone(workspace)
     clone.id = generateUUID()
     clone.name = `${workspace.name} (Copy)`
-    clone.launchOnStartup = false
     this.regenerateIds(clone.root)
     return clone
   }

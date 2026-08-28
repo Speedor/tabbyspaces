@@ -1,92 +1,92 @@
-# Changelog
+# 更新日志
 
 ## [0.2.0] - 2026-01-26
 
-### Design
+### 设计
 
-- **S1 "Tight & Sharp" UI redesign**
-  - Tab bar navigation replaces vertical workspace list
-  - Inline pane editor replaces modal overlay
-  - Section-based layout with uppercase titles
-  - Reorganized preview toolbar with icon buttons
-  - 2-column form grid in pane editor
-- Refactor SCSS to modular DRY architecture
-  - Shared variables: spacing scale, border radius, colors, z-index
-  - Reusable mixins: flex-row, form-input, interactive-card, toolbar-btn
-  - All components migrated to use shared styles
-- Add design system documentation (docs/DESIGN.md)
-- Add HTML mockups for design exploration
+- **S1 "Tight & Sharp" UI 重设计**
+  - 标签栏导航取代纵向工作区列表
+  - 内联窗格编辑器取代弹窗覆盖层
+  - 基于分区的布局，大写标题
+  - 重新组织预览工具栏，改用图标按钮
+  - 窗格编辑器使用 2 列表单网格
+- SCSS 重构为模块化 DRY 架构
+  - 共享变量：间距梯度、圆角、颜色、z-index
+  - 可复用 mixin：flex-row、form-input、interactive-card、toolbar-btn
+  - 所有组件迁移到共享样式
+- 添加设计系统文档（docs/DESIGN.md）
+- 添加设计探索用的 HTML 原型
 
-### Reliability
+### 可靠性
 
-- Improved duplicate workspace detection on Tabby restart
-  - Add workspaceId to recovery tokens
-  - Two-strategy detection (restored tabs + freshly opened)
-- Better shell initialization with 2s timeout and error handling
-- Wait for Tabby recovery before launching startup workspaces
-- Type-safe workspace detection with proper type guards
+- 改进 Tabby 重启后的重复工作区检测
+  - 恢复令牌中加入 workspaceId
+  - 双策略检测（恢复的标签页 + 新打开的）
+- 更好的 Shell 初始化（2 秒超时和错误处理）
+- 启动工作区前等待 Tabby 恢复完成
+- 类型安全的工作区检测，配正确的类型守卫
 
-### Bug Fixes
+### Bug 修复
 
-- Fix focus lost after workspace delete (NgbModal replaces native confirm)
-- Fix split preview change detection (remove OnPush strategy)
-- Fix race condition in shell initialization
+- 修复删除工作区后焦点丢失（NgbModal 替代原生 confirm）
+- 修复分屏预览的变更检测（移除 OnPush 策略）
+- 修复 Shell 初始化中的竞态条件
 
-### Infrastructure
+### 基础设施
 
-- Add CI/CD workflows (GitHub Actions for build + release)
-- Add dev branch workflow documentation
+- 添加 CI/CD 工作流（GitHub Actions 构建 + 发布）
+- 添加 dev 分支工作流文档
 
-### Technical
+### 技术
 
-- Code review cleanup and fixes
-- Consistent use of deepClone helper
-- Add deleteConfirmModal component
-- Improve singleton service patterns
+- 代码评审清理和修复
+- 统一使用 deepClone 辅助函数
+- 添加 deleteConfirmModal 组件
+- 改进单例服务模式
 
 ---
 
 ## [0.1.0] - 2026-01-13
 
-### Features
+### 功能
 
-- Inline workspace editor (replaces modal dialog)
-- Layout editing toolbar with pane selection system
-- Startup command support per pane
-- Launch on startup supports multiple workspaces
-- Distinct icons for DEV vs PROD versions
+- 内联工作区编辑器（取代弹窗对话框）
+- 带窗格选中系统的布局编辑工具栏
+- 每个窗格支持启动命令
+- 随启动打开支持多个工作区
+- DEV 与 PROD 版本使用不同图标
 
-### Bug Fixes
+### Bug 修复
 
-- Fix delete/save race conditions with async/await
-- Fix native split re-running startup command
-- Fix async change detection and profile cleanup timing
+- 用 async/await 修复删除/保存的竞态条件
+- 修复原生分割重复执行启动命令
+- 修复异步变更检测和 profile 清理时序
 
-### UX Improvements
+### UX 改进
 
-- Pane title format: shows base profile when no custom title
-- Toolbar UI polish
-- Settings panel max-width override (1024px)
+- 窗格标题格式：无自定义标题时显示基础 profile
+- 工具栏 UI 打磨
+- 设置面板最大宽度覆盖（1024px）
 
-### Technical
+### 技术
 
-- Remove profile persistence (cleaner architecture - no generated profiles)
-- Watch mode for dev workflow (`npm run watch:dev`)
+- 移除 profile 持久化（更干净的架构 - 不生成 profile）
+- 开发工作流监听模式（`npm run watch`）
 
 ---
 
 ## [0.0.1] - 2026-01-03
 
-Initial release.
+初始发布。
 
-### Features
+### 功能
 
-- Workspace list with create, edit, duplicate, delete
-- Visual split-layout editor (horizontal/vertical, any nesting depth)
-- Pane configuration: base profile, working directory, startup command, custom title
-- Toolbar button for quick workspace launch
-- Icon and color customization per workspace
+- 工作区列表：创建、编辑、复制、删除
+- 可视化分屏布局编辑器（水平/垂直，任意嵌套深度）
+- 窗格配置：基础 profile、工作目录、启动命令、自定义标题
+- 工具栏按钮快速启动工作区
+- 每个工作区可自定义图标和颜色
 
-### Technical
+### 技术
 
-- Full dev/prod build isolation for parallel development
+- 完整的 dev/prod 构建隔离，支持并行开发

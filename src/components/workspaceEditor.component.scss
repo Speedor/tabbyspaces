@@ -301,24 +301,6 @@
   margin-top: auto;
 }
 
-.checkbox-group {
-  display: flex;
-  align-items: center;
-  gap: $spacing-sm;
-
-  input[type="checkbox"] {
-    width: 14px;
-    height: 14px;
-    margin: 0;
-  }
-
-  label {
-    font-size: $font-sm;
-    color: var(--theme-fg);
-    cursor: pointer;
-  }
-}
-
 .action-buttons-right {
   display: flex;
   gap: $spacing-md;

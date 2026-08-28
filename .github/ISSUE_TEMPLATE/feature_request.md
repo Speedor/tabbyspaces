@@ -1,23 +1,23 @@
 ---
-name: Feature request
-about: Got an idea? Share it.
+name: 功能建议
+about: 有想法？分享出来。
 title: ''
 labels: enhancement
 assignees: ''
 ---
 
-## The problem
+## 问题
 
-What's missing or annoying?
+缺什么功能，或者哪里不好用？
 
-## Proposed solution
+## 建议方案
 
-How would you solve it?
+你会怎么解决？
 
-## Alternatives considered
+## 考虑过的替代方案
 
-Any other approaches you thought about?
+还想过哪些其他思路？
 
-## Additional context
+## 其他信息
 
-Mockups, examples, or anything else useful.
+原型、示例或其他有用的东西。
