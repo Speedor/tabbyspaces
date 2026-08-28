@@ -251,7 +251,9 @@
   flex: 1;
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  // Keep the editor usable in Tabby's settings viewport. Tabby's settings pane
+  // scrolls vertically, so this may exceed the visible viewport when necessary.
+  min-height: clamp(380px, 60vh, 640px);
   background: var(--theme-bg-more);
   border: 1px solid var(--theme-border, $fallback-border);
   border-radius: $radius-md;
@@ -283,11 +285,11 @@
 
 // Layout preview area
 .layout-preview {
-  flex: 1;
+  flex: 1 1 auto;
   display: flex;
   background: var(--theme-bg);
   border-radius: $radius-sm;
-  min-height: 150px;
+  min-height: clamp(300px, 48vh, 540px);
   padding: $spacing-sm;
 }
 

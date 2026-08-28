@@ -1,4 +1,5 @@
 import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core'
+import { TranslateService } from 'tabby-core'
 import { WorkspacePane, TabbyProfile } from '../models/workspace.model'
 
 @Component({
@@ -10,6 +11,8 @@ export class PaneEditorComponent {
   @Input() pane!: WorkspacePane
   @Input() profiles: TabbyProfile[] = []
   @Output() close = new EventEmitter<void>()
+
+  constructor(private translate: TranslateService) {}
 
   @HostListener('document:keydown.escape')
   onEscapeKey(): void {
@@ -32,6 +35,6 @@ export class PaneEditorComponent {
 
   getProfileName(profileId: string): string {
     const profile = this.profiles.find((p) => p.id === profileId)
-    return profile?.name ?? 'Unknown'
+    return profile?.name ?? this.translate.instant('Unknown')
   }
 }

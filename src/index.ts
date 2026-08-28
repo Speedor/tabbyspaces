@@ -10,6 +10,7 @@ import { WorkspaceToolbarProvider } from './providers/toolbar.provider'
 import { WorkspaceEditorService } from './services/workspaceEditor.service'
 import { StartupCommandService } from './services/startupCommand.service'
 import { WorkspaceBackgroundService } from './services/workspaceBackground.service'
+import { TabbySpacesI18nService, TabbySpacesTranslatePipe } from './i18n'
 
 import { WorkspaceListComponent } from './components/workspaceList.component'
 import { WorkspaceEditorComponent } from './components/workspaceEditor.component'
@@ -33,9 +34,12 @@ import { DeleteConfirmModalComponent } from './components/deleteConfirmModal.com
     PaneEditorComponent,
     SplitPreviewComponent,
     DeleteConfirmModalComponent,
+    TabbySpacesTranslatePipe,
   ],
 })
-export default class WorkspaceEditorModule {}
+export default class WorkspaceEditorModule {
+  constructor(i18n: TabbySpacesI18nService) {}
+}
 
 export {
   WorkspaceEditorService,

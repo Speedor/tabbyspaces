@@ -8,15 +8,15 @@
     )
       span.tab-icon([style.color]='tab.workspace.color')
         i.fas([class]='"fa-" + (tab.workspace.icon || "columns")')
-      span.tab-name {{ tab.workspace.name || 'New Workspace' }}
+      span.tab-name {{ tab.workspace.name || ('New Workspace' | tsI18n) }}
       span.tab-close(
         *ngIf='!tab.isNew',
         (click)='deleteWorkspace($event, tab.workspace)',
-        title='Delete workspace'
+        [title]="'Delete workspace' | tsI18n"
       )
         i.fas.fa-xmark
 
-    .tab-new((click)='createWorkspace()', title='New workspace')
+    .tab-new((click)='createWorkspace()', [title]="'New workspace' | tsI18n")
       i.fas.fa-plus
 
   //- Tab content (editor)
@@ -34,7 +34,7 @@
     .empty-state-icon
       i.fas.fa-columns
     h2.empty-state-title TabbySpaces
-    p.empty-state-description Create custom split layouts with profiles, working directories, and startup commands.
+    p.empty-state-description {{ 'Create custom split layouts with profiles, working directories, and startup commands.' | tsI18n }}
     button.empty-state-cta((click)='createWorkspace()')
       i.fas.fa-plus
-      | Create Workspace
+      | {{ 'Create Workspace' | tsI18n }}

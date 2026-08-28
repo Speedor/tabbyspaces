@@ -9,6 +9,7 @@ export interface TabbyProfileOptions {
   height?: number | null
   pauseAfterExit?: boolean
   runAsAdministrator?: boolean
+  scripts?: TabbyLoginScript[]
 }
 
 export interface TabbyProfile {
@@ -25,6 +26,13 @@ export interface TabbyProfile {
   disableDynamicTitle?: boolean
   terminalColorScheme?: string | null
   behaviorOnSessionEnd?: string
+}
+
+export interface TabbyLoginScript {
+  expect: string
+  send: string
+  isRegex?: boolean
+  optional?: boolean
 }
 
 export interface TabbyRecoveryToken {
