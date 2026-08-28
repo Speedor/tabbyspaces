@@ -7,8 +7,14 @@ import { catchError } from 'rxjs/operators'
 export interface PendingCommand {
   paneId: string
   command?: string
+  cwd?: string
   originalTitle: string
 }
+
+const SESSION_READY_CHECK_INTERVAL_MS = 250
+const SESSION_READY_TIMEOUT_MS = 120_000
+const SHELL_OUTPUT_TIMEOUT_MS = 15_000
+const POST_OUTPUT_DELAY_MS = 250
 
 /**
  * Handles startup commands for workspace panes.
@@ -101,24 +107,72 @@ export class StartupCommandService {
       this.setTabTitle(terminalTab, pending.originalTitle)
     }
 
-    // Wait for shell to emit first output (prompt), then send command
-    if (terminalTab.session?.output$) {
-      terminalTab.session.output$.pipe(
-        first(),
-        timeout(2000),  // Prevent infinite wait if shell doesn't emit
-        catchError(() => of(null))  // Fallback on timeout/error
-      ).subscribe(() => {
-        // Small delay after prompt renders
-        setTimeout(sendCommand, 100)
-      })
-    } else {
-      console.log('[TabbySpaces] No session.output$, falling back to timeout')
-      setTimeout(sendCommand, 500)
+    this.waitForSessionAndSend(terminalTab, fullCommand, sendCommand)
+  }
+
+  /**
+   * SSH tabs create their session object before the remote shell is actually
+   * open. Sending input too early silently drops it, so wait for session.open
+   * first, then wait briefly for the first shell output (normally the prompt).
+   */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  private waitForSessionAndSend(
+    terminalTab: BaseTerminalTabComponent<any>,
+    fullCommand: string,
+    sendCommand: () => void,
+  ): void {
+    const startedAt = Date.now()
+
+    const checkSession = () => {
+      if (terminalTab.session?.open) {
+        console.log('[TabbySpaces] Session open, waiting for shell output')
+
+        terminalTab.session.output$.pipe(
+          first(),
+          timeout(SHELL_OUTPUT_TIMEOUT_MS),
+          catchError(() => of(null)),  // Some shells do not emit an initial prompt
+        ).subscribe(() => {
+          setTimeout(sendCommand, POST_OUTPUT_DELAY_MS)
+        })
+        return
+      }
+
+      const waitedMs = Date.now() - startedAt
+      if (waitedMs >= SESSION_READY_TIMEOUT_MS) {
+        console.warn(
+          `[TabbySpaces] Timed out after ${waitedMs}ms waiting for session readiness; command not sent:`,
+          fullCommand,
+        )
+        return
+      }
+
+      setTimeout(checkSession, SESSION_READY_CHECK_INTERVAL_MS)
     }
+
+    checkSession()
   }
 
   private buildFullCommand(pending: PendingCommand): string | null {
-    return pending.command || null
+    const parts: string[] = []
+
+    if (pending.cwd?.trim()) {
+      parts.push(`cd ${this.quotePosixPath(pending.cwd.trim())}`)
+    }
+
+    if (pending.command?.trim()) {
+      parts.push(pending.command.trim())
+    }
+
+    return parts.length > 0 ? parts.join(' && ') : null
+  }
+
+  /**
+   * Quotes a remote path for POSIX-like shells (sh, bash, zsh, fish, etc.).
+   * SSH panes commonly target Linux servers and containers, so this is the
+   * safest default for paths such as /root/workspace.
+   */
+  private quotePosixPath(path: string): string {
+    return `'${path.replace(/'/g, "'\\''")}'`
   }
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any

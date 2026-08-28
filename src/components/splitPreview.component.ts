@@ -1,4 +1,5 @@
 import { Component, Input, Output, EventEmitter, OnChanges, OnDestroy, SimpleChanges, ChangeDetectorRef, ElementRef } from '@angular/core'
+import { TranslateService } from 'tabby-core'
 import {
   WorkspaceSplit,
   WorkspacePane,
@@ -40,7 +41,11 @@ export class SplitPreviewComponent implements OnChanges, OnDestroy {
   private boundOnResizeMove: ((e: MouseEvent) => void) | null = null
   private boundOnResizeEnd: (() => void) | null = null
 
-  constructor(private cdr: ChangeDetectorRef, private elementRef: ElementRef) {}
+  constructor(
+    private cdr: ChangeDetectorRef,
+    private elementRef: ElementRef,
+    private translate: TranslateService,
+  ) {}
 
   ngOnChanges(changes: SimpleChanges): void {
     // Clear context menu when split input changes to avoid stale state
@@ -166,10 +171,10 @@ export class SplitPreviewComponent implements OnChanges, OnDestroy {
   }
 
   getPaneLabel(pane: WorkspacePane): string {
-    if (!pane.profileId) return 'Select profile'
+    if (!pane.profileId) return this.translate.instant('Select profile')
 
     const profile = this.profiles.find(p => p.id === pane.profileId)
-    return profile?.name || 'Select profile'
+    return profile?.name || this.translate.instant('Select profile')
   }
 
   // Resize handle drag logic

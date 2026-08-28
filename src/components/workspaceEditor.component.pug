@@ -2,20 +2,20 @@
 .editor-section
   .section-title
     i.fas.fa-cog
-    |  Workspace Settings
+    |  {{ 'Workspace Settings' | tsI18n }}
 
   .form-row
     .form-group
-      label Name
+      label {{ 'Name' | tsI18n }}
       input.form-control(
         #nameInput,
         type='text',
         [(ngModel)]='workspace.name',
-        placeholder='Workspace name'
+        [placeholder]="'Workspace name' | tsI18n"
       )
 
     .form-group.auto-width
-      label Icon
+      label {{ 'Icon' | tsI18n }}
       .dropdown-trigger((click)='toggleIconDropdown()')
         span.dropdown-icon([style.color]='workspace.color')
           i.fas([class]='"fa-" + workspace.icon')
@@ -32,7 +32,7 @@
           i.fas([class]='"fa-" + icon')
 
     .form-group.auto-width
-      label Color
+      label {{ 'Color' | tsI18n }}
       .color-trigger
         span.dropdown-color([style.background]='workspace.color')
         input.color-input-hidden(
@@ -43,7 +43,7 @@
           i.fas.fa-chevron-down
 
     .form-group.auto-width
-      label Background
+      label {{ 'Background' | tsI18n }}
       .background-picker
         .background-trigger((click)='toggleBackgroundDropdown()')
           span.background-preview([style.background]='workspace.background?.value || "transparent"')
@@ -64,7 +64,7 @@
             input.form-control.custom-bg-input(
               type='text',
               [(ngModel)]='customBackgroundValue',
-              placeholder='Custom CSS gradient...',
+              [placeholder]="'Custom CSS gradient...' | tsI18n",
               (blur)='applyCustomBackground()'
             )
 
@@ -72,21 +72,21 @@
 .editor-section.layout-section
   .section-title
     i.fas.fa-columns
-    |  Split Layout
+    |  {{ 'Split Layout' | tsI18n }}
 
   .split-preview-container
     //- Preview toolbar
     .preview-toolbar
       button.preview-btn(
         type='button',
-        title='Split Horizontal',
+        [title]="'Split Horizontal' | tsI18n",
         [disabled]='!selectedPaneId',
         (click)='splitSelectedPane("horizontal")'
       )
         i.fas.fa-grip-lines-vertical
       button.preview-btn(
         type='button',
-        title='Split Vertical',
+        [title]="'Split Vertical' | tsI18n",
         [disabled]='!selectedPaneId',
         (click)='splitSelectedPane("vertical")'
       )
@@ -94,28 +94,28 @@
       span.toolbar-separator
       button.preview-btn(
         type='button',
-        title='Add Left',
+        [title]="'Add Left' | tsI18n",
         [disabled]='!selectedPaneId',
         (click)='addPane("left")'
       )
         i.fas.fa-arrow-left
       button.preview-btn(
         type='button',
-        title='Add Right',
+        [title]="'Add Right' | tsI18n",
         [disabled]='!selectedPaneId',
         (click)='addPane("right")'
       )
         i.fas.fa-arrow-right
       button.preview-btn(
         type='button',
-        title='Add Top',
+        [title]="'Add Top' | tsI18n",
         [disabled]='!selectedPaneId',
         (click)='addPane("top")'
       )
         i.fas.fa-arrow-up
       button.preview-btn(
         type='button',
-        title='Add Bottom',
+        [title]="'Add Bottom' | tsI18n",
         [disabled]='!selectedPaneId',
         (click)='addPane("bottom")'
       )
@@ -123,7 +123,7 @@
       span.toolbar-separator
       button.preview-btn.danger(
         type='button',
-        title='Remove pane',
+        [title]="'Remove pane' | tsI18n",
         [disabled]='!selectedPaneId || !canRemovePane()',
         (click)='removeSelectedPane()'
       )
@@ -159,16 +159,16 @@
 .action-buttons
   .checkbox-group
     input(type='checkbox', [(ngModel)]='workspace.launchOnStartup', id='launchStartup')
-    label(for='launchStartup') Launch on startup
+    label(for='launchStartup') {{ 'Launch on startup' | tsI18n }}
   .action-buttons-right
     button.btn.btn-ghost(type='button', (click)='onCancel()')
       i.fas.fa-xmark
-      |  Cancel
+      |  {{ 'Cancel' | tsI18n }}
     button.btn.btn-success(
       type='button',
       (click)='onSave()',
       [disabled]='!workspace.name?.trim() || !hasUnsavedChanges'
     )
       i.fas.fa-check
-      |  Save
+      |  {{ 'Save' | tsI18n }}
       span.unsaved-indicator(*ngIf='hasUnsavedChanges') *

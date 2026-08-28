@@ -27,10 +27,10 @@
           i.fas.fa-terminal
           |  {{ asPane(child).startupCommand }}
       .pane-dimensions
-        span.dim-label W:
+        span.dim-label {{ 'W:' | tsI18n }}
         span.dim-value {{ getPaneGlobalWidth(i) }}
         span.dim-sep
-        span.dim-label H:
+        span.dim-label {{ 'H:' | tsI18n }}
         span.dim-value {{ getPaneGlobalHeight(i) }}
 
     //- Nested split
@@ -67,28 +67,28 @@
   )
     button.context-menu-item(type='button', (click)='onEdit()')
       i.fas.fa-pen
-      |  Edit
+      |  {{ 'Edit' | tsI18n }}
     .context-menu-divider
     button.context-menu-item(type='button', (click)='onSplitH()')
       i.fas.fa-arrows-alt-h
-      |  Split Horizontal
+      |  {{ 'Split Horizontal' | tsI18n }}
     button.context-menu-item(type='button', (click)='onSplitV()')
       i.fas.fa-arrows-alt-v
-      |  Split Vertical
+      |  {{ 'Split Vertical' | tsI18n }}
     .context-menu-divider
     button.context-menu-item(type='button', (click)='onAddLeft()')
       i.fas.fa-caret-left
-      |  Add Left
+      |  {{ 'Add Left' | tsI18n }}
     button.context-menu-item(type='button', (click)='onAddRight()')
       i.fas.fa-caret-right
-      |  Add Right
+      |  {{ 'Add Right' | tsI18n }}
     button.context-menu-item(type='button', (click)='onAddTop()')
       i.fas.fa-caret-up
-      |  Add Top
+      |  {{ 'Add Top' | tsI18n }}
     button.context-menu-item(type='button', (click)='onAddBottom()')
       i.fas.fa-caret-down
-      |  Add Bottom
+      |  {{ 'Add Bottom' | tsI18n }}
     .context-menu-divider
     button.context-menu-item.danger(type='button', (click)='onRemove()')
       i.fas.fa-trash
-      |  Remove Pane
+      |  {{ 'Remove Pane' | tsI18n }}

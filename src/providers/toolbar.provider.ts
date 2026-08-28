@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core'
-import { ToolbarButtonProvider, ToolbarButton, ProfilesService, AppService, SplitTabComponent } from 'tabby-core'
+import { ToolbarButtonProvider, ToolbarButton, ProfilesService, AppService, SplitTabComponent, TranslateService } from 'tabby-core'
 import { BaseTerminalTabComponent } from 'tabby-terminal'
 import { WorkspaceEditorService } from '../services/workspaceEditor.service'
 import { StartupCommandService } from '../services/startupCommand.service'
@@ -34,7 +34,8 @@ export class WorkspaceToolbarProvider extends ToolbarButtonProvider {
     private profilesService: ProfilesService,
     private app: AppService,
     private startupService: StartupCommandService,
-    private backgroundService: WorkspaceBackgroundService
+    private backgroundService: WorkspaceBackgroundService,
+    private translate: TranslateService
   ) {
     super()
     // Initialize background service to listen for tab events
@@ -117,7 +118,7 @@ export class WorkspaceToolbarProvider extends ToolbarButtonProvider {
     return [
       {
         icon: IS_DEV ? ICON_BOLT : ICON_GRID,
-        title: DISPLAY_NAME,
+        title: this.translate.instant('TabbySpaces Workspaces'),
         weight: 5,
         click: () => this.showWorkspaceSelector()
       }
@@ -134,7 +135,7 @@ export class WorkspaceToolbarProvider extends ToolbarButtonProvider {
 
     const options = workspaces.map((ws) => ({
       name: ws.name,
-      description: `${countPanes(ws.root)} panes`,
+      description: this.translate.instant('{count} panes', { count: countPanes(ws.root) }),
       icon: ws.icon || 'grid',
       color: ws.color,
       result: ws.id
@@ -142,14 +143,14 @@ export class WorkspaceToolbarProvider extends ToolbarButtonProvider {
 
     // Add option to open settings
     options.push({
-      name: 'Manage Workspaces...',
-      description: 'Create and edit workspaces',
+      name: this.translate.instant('Manage Workspaces...'),
+      description: this.translate.instant('Create and edit workspaces'),
       icon: 'cog',
       color: undefined,
       result: SELECTOR_SETTINGS_ID
     })
 
-    const selectedId = await this.app.showSelector('Select Workspace', options)
+    const selectedId = await this.app.showSelector(this.translate.instant('Select Workspace'), options)
 
     if (selectedId === SELECTOR_SETTINGS_ID) {
       this.openSettings()
@@ -170,12 +171,12 @@ export class WorkspaceToolbarProvider extends ToolbarButtonProvider {
 
     // Register startup commands BEFORE opening the workspace
     // Commands will be sent via sendInput() when terminals open
+    const profile = await this.workspaceService.generateTabbyProfile(workspace)
     const commands = this.workspaceService.collectStartupCommands(workspace)
     if (commands.length > 0) {
       this.startupService.registerCommands(commands)
     }
 
-    const profile = await this.workspaceService.generateTabbyProfile(workspace)
     this.profilesService.openNewTabForProfile(profile)
   }
 }

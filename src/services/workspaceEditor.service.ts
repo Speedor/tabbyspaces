@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core'
-import { ConfigService, NotificationsService, ProfilesService } from 'tabby-core'
+import { ConfigService, NotificationsService, ProfilesService, TranslateService } from 'tabby-core'
 import {
   Workspace,
   WorkspacePane,
@@ -10,6 +10,7 @@ import {
   TabbyProfile,
   TabbyRecoveryToken,
   TabbySplitLayoutProfile,
+  TabbyLoginScript,
 } from '../models/workspace.model'
 import { CONFIG_KEY, DISPLAY_NAME } from '../build-config'
 import { PendingCommand } from './startupCommand.service'
@@ -23,7 +24,8 @@ export class WorkspaceEditorService {
   constructor(
     private config: ConfigService,
     private notifications: NotificationsService,
-    private profilesService: ProfilesService
+    private profilesService: ProfilesService,
+    private translate: TranslateService
   ) {}
 
   private async getCachedProfiles(): Promise<TabbyProfile[]> {
@@ -58,9 +60,9 @@ export class WorkspaceEditorService {
       const workspaces = this.getWorkspaces()
       workspaces.push(workspace)
       await this.saveWorkspaces(workspaces)
-      this.notifications.info(`Workspace "${workspace.name}" created`)
+      this.notifications.info(this.translate.instant('Workspace "{name}" created', { name: workspace.name }))
     } catch (error) {
-      this.notifications.error(`Failed to create workspace "${workspace.name}"`)
+      this.notifications.error(this.translate.instant('Failed to create workspace "{name}"', { name: workspace.name }))
       throw error
     }
   }
@@ -73,10 +75,10 @@ export class WorkspaceEditorService {
       if (index !== -1) {
         workspaces[index] = workspace
         await this.saveWorkspaces(workspaces)
-        this.notifications.info(`Workspace "${workspace.name}" updated`)
+        this.notifications.info(this.translate.instant('Workspace "{name}" updated', { name: workspace.name }))
       }
     } catch (error) {
-      this.notifications.error(`Failed to update workspace "${workspace.name}"`)
+      this.notifications.error(this.translate.instant('Failed to update workspace "{name}"', { name: workspace.name }))
       throw error
     }
   }
@@ -89,10 +91,12 @@ export class WorkspaceEditorService {
       const filtered = workspaces.filter((w) => w.id !== workspaceId)
       await this.saveWorkspaces(filtered)
       if (workspace) {
-        this.notifications.info(`Workspace "${workspace.name}" deleted`)
+        this.notifications.info(this.translate.instant('Workspace "{name}" deleted', { name: workspace.name }))
       }
     } catch (error) {
-      this.notifications.error(`Failed to delete workspace "${workspace?.name || workspaceId}"`)
+      this.notifications.error(this.translate.instant('Failed to delete workspace "{name}"', {
+        name: workspace?.name || workspaceId,
+      }))
       throw error
     }
   }
@@ -171,7 +175,7 @@ export class WorkspaceEditorService {
       id: `split-layout:${CONFIG_KEY}:${safeName}:${workspace.id}`,
       type: 'split-layout',
       name: workspace.name,
-      group: DISPLAY_NAME,
+      group: this.translate.instant('TabbySpaces Workspaces'),
       icon: workspace.icon,
       color: workspace.color,
       isBuiltin: false,
@@ -204,18 +208,34 @@ export class WorkspaceEditorService {
         type: 'app:local-tab',
         profile: {
           type: 'local',
-          name: 'Shell',
+          name: this.translate.instant('Shell'),
         },
         savedState: false,
       }
     }
 
-    // Non-local profiles (SSH, serial, telnet): pass profile through, Tabby handles the rest
+    // Non-local profiles (SSH, serial, telnet): pass profile through, Tabby handles the rest.
+    // SSH supports Tabby's login scripts, which the SSH shell session executes as soon as
+    // the remote shell is ready. This avoids races with slow SSH connections.
     if (!this.isLocalProfile(baseProfile)) {
+      const remoteStartupScript = this.buildRemoteStartupScript(baseProfile, pane)
+      const remoteProfile: Partial<TabbyProfile> = remoteStartupScript
+        ? {
+          ...baseProfile,
+          options: {
+            ...baseProfile.options,
+            scripts: [
+              { expect: '', send: remoteStartupScript },
+              ...(baseProfile.options?.scripts ?? []),
+            ] satisfies TabbyLoginScript[],
+          },
+        }
+        : { ...baseProfile }
+
       return {
         type: `app:${baseProfile.type}-tab`,
         profile: {
-          ...baseProfile,
+          ...remoteProfile,
           disableDynamicTitle: true,
         },
         savedState: false,
@@ -251,7 +271,7 @@ export class WorkspaceEditorService {
     const profile = {
       id: baseProfile.id,
       type: 'local',
-      name: baseProfile.name || 'Shell',
+      name: baseProfile.name || this.translate.instant('Shell'),
       group: baseProfile.group || '',
       options,
       icon: baseProfile.icon || '',
@@ -324,6 +344,26 @@ export class WorkspaceEditorService {
     return command === 'wsl.exe' || command === 'wsl' || command.endsWith('\\wsl.exe') || command.endsWith('/wsl.exe')
   }
 
+  private buildRemoteStartupScript(profile: TabbyProfile, pane: WorkspacePane): string | null {
+    if (profile.type !== 'ssh') {
+      return null
+    }
+
+    const parts: string[] = []
+    if (pane.cwd?.trim()) {
+      parts.push(`cd ${this.quotePosixPath(pane.cwd.trim())}`)
+    }
+    if (pane.startupCommand?.trim()) {
+      parts.push(pane.startupCommand.trim())
+    }
+
+    return parts.length > 0 ? parts.join(' && ') : null
+  }
+
+  private quotePosixPath(path: string): string {
+    return `'${path.replace(/'/g, "'\\''")}'`
+  }
+
   private getProfileById(profileId: string): TabbyProfile | undefined {
     // First: check user profiles in config
     const userProfiles: TabbyProfile[] = this.config.store?.profiles ?? []
@@ -350,10 +390,23 @@ export class WorkspaceEditorService {
       for (const child of node.children) {
         this.collectCommandsFromNode(child, workspaceName, commands)
       }
-    } else if (node.startupCommand) {
+    } else {
+      const profile = this.getProfileById(node.profileId)
+      // SSH commands are injected through Tabby SSH login scripts in
+      // generatePaneToken(). Sending them again here would duplicate commands.
+      if (profile?.type === 'ssh') {
+        return
+      }
+
+      const startupCommand = node.startupCommand?.trim()
+
+      if (!startupCommand) {
+        return
+      }
+
       commands.push({
         paneId: node.id,
-        command: node.startupCommand,
+        command: startupCommand,
         originalTitle: workspaceName,
       })
     }

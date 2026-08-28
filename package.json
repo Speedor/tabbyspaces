@@ -1,7 +1,7 @@
 {
   "name": "tabby-tabbyspaces",
   "version": "0.2.7",
-  "description": "Workspaces for Tabby - Visual split-layout workspace editor",
+  "description": "Tabby 工作区 - 可视化拆分布局工作区编辑器",
   "keywords": [
     "tabby",
     "tabby-plugin"
@@ -63,7 +63,7 @@
   },
   "tabbyPlugin": {
     "name": "tabbyspaces",
-    "displayName": "TabbySpaces",
-    "description": "Workspaces for Tabby - Visual split-layout workspace editor"
+    "displayName": "TabbySpaces 工作区",
+    "description": "Tabby 工作区 - 可视化拆分布局工作区编辑器"
   }
 }
