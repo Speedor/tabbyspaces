@@ -307,6 +307,7 @@
   display: flex;
   gap: $spacing-md;
   align-items: stretch;
+  margin-left: auto;
 
   .btn-ghost {
     @include btn-ghost;
