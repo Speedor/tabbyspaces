@@ -26,6 +26,12 @@ export interface TabbyProfile {
   disableDynamicTitle?: boolean
   terminalColorScheme?: string | null
   behaviorOnSessionEnd?: string
+  /**
+   * Workspace pane UUID, set only on the profile clone embedded in a recovery
+   * token — never on profiles saved in the config. Lets StartupCommandService
+   * match a live tab back to its pane without hijacking tabCustomTitle.
+   */
+  paneId?: string
 }
 
 export interface TabbyLoginScript {
@@ -46,6 +52,10 @@ export interface TabbyRecoveryToken {
   tabCustomTitle?: string
   disableDynamicTitle?: boolean
   cwd?: string
+  /** Workspace pane UUID — matching key for StartupCommandService. */
+  paneId?: string
+  /** Owning workspace UUID — duplicate detection after Tabby recovery. */
+  workspaceId?: string
   // Allow custom properties (matches Tabby's RecoveryToken interface)
   [key: string]: any
 }

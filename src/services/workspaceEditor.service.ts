@@ -237,10 +237,16 @@ export class WorkspaceEditorService {
         profile: {
           ...remoteProfile,
           disableDynamicTitle: true,
+          // Matching key for StartupCommandService, carried on the profile so
+          // it survives whatever Tabby's recovery providers keep of the token.
+          // Never in tabCustomTitle: that field IS the displayed tab name, and
+          // a pane UUID there leaks into every tab header and third-party
+          // sidebar (tab.customTitle wins over profile.name there).
+          paneId: pane.id,
         },
         savedState: false,
         tabTitle: workspaceName,
-        tabCustomTitle: pane.id,
+        paneId: pane.id,
         workspaceId,
         disableDynamicTitle: true,
       }
@@ -285,14 +291,16 @@ export class WorkspaceEditorService {
     }
 
     // tabTitle: workspace name (what user sees)
-    // tabCustomTitle: pane.id (for matching in StartupCommandService)
+    // paneId: matching key for StartupCommandService — on the token like
+    // workspaceId, and on the profile below; tabCustomTitle is left EMPTY on
+    // purpose, it is the user-visible tab name, not a data channel.
     // workspaceId: for duplicate detection after Tabby recovery
     return {
       type: 'app:local-tab',
-      profile,
+      profile: { ...profile, paneId: pane.id },
       savedState: false,
       tabTitle: workspaceName,
-      tabCustomTitle: pane.id,
+      paneId: pane.id,
       workspaceId,
       disableDynamicTitle: true,
       cwd: isWsl ? '' : rawCwd,

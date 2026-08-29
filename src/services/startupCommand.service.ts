@@ -28,6 +28,13 @@ const POST_OUTPUT_DELAY_MS = 250
 @Injectable()
 export class StartupCommandService {
   private pendingCommands: Map<string, PendingCommand> = new Map()
+  /**
+   * Live tab → workspace pane UUID, rebuilt whenever a split workspace opens.
+   * The recovery token on the SPLIT tab is the one place the pane ids are
+   * guaranteed to survive: leaf tokens are zipped with getAllTabs() in the
+   * same depth-first order generateRecoveryToken() produced them in.
+   */
+  private paneIds = new WeakMap<object, string>()
 
   constructor(private app: AppService) {
     this.app.tabOpened$.subscribe((tab) => this.onTabOpened(tab))
@@ -65,6 +72,18 @@ export class StartupCommandService {
     const allTabs = splitTab.getAllTabs()
     console.log('[TabbySpaces] Found child tabs:', allTabs.length)
 
+    // Zip tabs with the leaf pane tokens of the split's recovery state, in
+    // tree order — see the paneIds field comment. Length mismatch means a
+    // child failed to recover (recoverTab returned null); zip what remains.
+    const leafPaneIds = this.collectLeafPaneIds((splitTab as unknown as { _recoveredState?: unknown })._recoveredState)
+    const pairs = Math.min(allTabs.length, leafPaneIds.length)
+    if (leafPaneIds.length && pairs !== allTabs.length) {
+      console.warn('[TabbySpaces] Recovery tree has', leafPaneIds.length, 'panes but only', allTabs.length, 'tabs recovered')
+    }
+    for (let i = 0; i < pairs; i++) {
+      this.paneIds.set(allTabs[i], leafPaneIds[i])
+    }
+
     for (const tab of allTabs) {
       if (tab instanceof BaseTerminalTabComponent) {
         this.processTerminalTab(tab)
@@ -72,9 +91,31 @@ export class StartupCommandService {
     }
   }
 
+  /**
+   * Depth-first pane ids from a recovery token tree, mirroring the order
+   * WorkspaceEditorService.generateRecoveryToken() writes them in — which is
+   * the same order SplitTabComponent.getAllTabs() walks the rebuilt tree.
+   */
+  private collectLeafPaneIds (state: unknown): string[] {
+    const out: string[] = []
+    const walk = (node: unknown): void => {
+      if (!node || typeof node !== 'object') {
+        return
+      }
+      const token = node as { type?: string; children?: unknown[]; paneId?: string }
+      if (token.type === 'app:split-tab') {
+        token.children?.forEach(walk)
+      } else if (token.paneId) {
+        out.push(token.paneId)
+      }
+    }
+    walk(state)
+    return out
+  }
+
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   private processTerminalTab(terminalTab: BaseTerminalTabComponent<any>): void {
-    const paneId = terminalTab.customTitle || terminalTab.title
+    const paneId = this.readPaneId(terminalTab)
     console.log('[TabbySpaces] Processing terminal tab:', {
       title: terminalTab.title,
       customTitle: terminalTab.customTitle,
@@ -108,6 +149,35 @@ export class StartupCommandService {
     }
 
     this.waitForSessionAndSend(terminalTab, fullCommand, sendCommand)
+  }
+
+  /**
+   * Identifies which workspace pane a recovered terminal tab belongs to.
+   *
+   * generatePaneToken() stamps the pane UUID on the recovery token. The split
+   * tab keeps that whole token in `_recoveredState`, so when a workspace opens
+   * its leaf pane ids are zipped onto the live tabs (see paneIds). Check that
+   * map first, then the same field on the tab's own recovery state or profile
+   * clone (providers may or may not forward custom fields), then fall back to
+   * the custom title for sessions opened by plugin versions that still stored
+   * the pane id there.
+   */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  private readPaneId(terminalTab: BaseTerminalTabComponent<any>): string {
+    const zipped = this.paneIds.get(terminalTab)
+    if (zipped) {
+      return zipped
+    }
+    const fromRecovery = (terminalTab as any)._recoveredState?.paneId
+    if (fromRecovery) {
+      return fromRecovery
+    }
+    const fromProfile = (terminalTab as any).profile?.paneId
+    if (fromProfile) {
+      return fromProfile
+    }
+    // Legacy: pre-fix sessions carry the pane id in their custom title.
+    return terminalTab.customTitle || terminalTab.title
   }
 
   /**
