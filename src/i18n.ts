@@ -6,8 +6,6 @@ const zhCNTranslations: Record<string, string> = {
   'Pane Configuration': '窗格配置',
   'Name': '名称',
   'Optional pane name': '可选窗格名称',
-  'Tab Color': '标签颜色',
-  'Use workspace color': '使用工作区颜色',
   'Profile': '配置文件',
   '-- Select Profile --': '-- 选择配置文件 --',
   'Local Shells': '本地 Shell',

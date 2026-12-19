@@ -209,9 +209,9 @@ export class WorkspaceEditorService {
 
   private generatePaneToken(pane: WorkspacePane, workspaceName: string, workspaceId: string, workspaceColor?: string): TabbyRecoveryToken {
     const baseProfile = this.getProfileById(pane.profileId)
-    // Pane-level color, falls back to the workspace color so pane headers
-    // are tinted the way manually-saved split layouts look.
-    const tabColor = pane.color || workspaceColor || null
+    // Pane headers take the workspace color so split tabs look the way
+    // manually-saved split layouts do.
+    const tabColor = workspaceColor || null
     const tabTitle = pane.name || workspaceName
 
     if (!baseProfile) {
