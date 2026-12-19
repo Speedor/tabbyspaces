@@ -223,6 +223,7 @@ export class WorkspaceEditorService {
         },
         savedState: false,
         tabTitle,
+        tabCustomTitle: tabTitle,
         tabColor,
       }
     }
@@ -252,13 +253,15 @@ export class WorkspaceEditorService {
           disableDynamicTitle: true,
           // Matching key for StartupCommandService, carried on the profile so
           // it survives whatever Tabby's recovery providers keep of the token.
-          // Never in tabCustomTitle: that field IS the displayed tab name, and
-          // a pane UUID there leaks into every tab header and third-party
-          // sidebar (tab.customTitle wins over profile.name there).
+          // Never the pane UUID in tabCustomTitle: that field IS the displayed
+          // tab name — it carries the pane name instead (see below).
           paneId: pane.id,
         },
         savedState: false,
         tabTitle,
+        // Pane header label renders customTitle only — paneId handles
+        // matching, so this field is free to carry the display name.
+        tabCustomTitle: tabTitle,
         tabColor,
         paneId: pane.id,
         workspaceId,
@@ -304,17 +307,18 @@ export class WorkspaceEditorService {
       behaviorOnSessionEnd: 'auto',
     }
 
-    // tabTitle: pane name (what user sees)
-    // tabColor: pane color or workspace color fallback
+    // tabTitle/tabCustomTitle: pane name (what user sees) — the split pane
+    // label only renders customTitle, so both are set.
+    // tabColor: workspace color
     // paneId: matching key for StartupCommandService — on the token like
-    // workspaceId, and on the profile below; tabCustomTitle is left EMPTY on
-    // purpose, it is the user-visible tab name, not a data channel.
+    // workspaceId, and on the profile below.
     // workspaceId: for duplicate detection after Tabby recovery
     return {
       type: 'app:local-tab',
       profile: { ...profile, paneId: pane.id },
       savedState: false,
       tabTitle,
+      tabCustomTitle: tabTitle,
       tabColor,
       paneId: pane.id,
       workspaceId,
