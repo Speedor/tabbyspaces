@@ -266,7 +266,14 @@ export class WorkspaceListComponent implements OnInit, OnDestroy, AfterViewInit 
 
       const profile = await this.workspaceService.generateTabbyProfile(workspace)
       this.zone.run(() => {
-        this.profilesService.openNewTabForProfile(profile)
+        // profile.color only styles the profile-list entry - apply the
+        // workspace color/name onto the opened split tab itself.
+        Promise.resolve(this.profilesService.openNewTabForProfile(profile)).then((tab) => {
+          if (tab) {
+            tab.color = workspace.color || null
+            tab.customTitle = workspace.name
+          }
+        })
       })
     } finally {
       this.openingWorkspaceId = null

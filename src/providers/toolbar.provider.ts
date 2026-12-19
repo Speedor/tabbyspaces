@@ -117,6 +117,12 @@ export class WorkspaceToolbarProvider extends ToolbarButtonProvider {
       this.startupService.registerCommands(commands)
     }
 
-    this.profilesService.openNewTabForProfile(profile)
+    // Apply workspace color/name onto the opened split tab itself.
+    Promise.resolve(this.profilesService.openNewTabForProfile(profile)).then((tab) => {
+      if (tab) {
+        tab.color = workspace.color || null
+        tab.customTitle = workspace.name
+      }
+    })
   }
 }

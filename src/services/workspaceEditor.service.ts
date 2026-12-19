@@ -180,12 +180,19 @@ export class WorkspaceEditorService {
       color: workspace.color,
       isBuiltin: false,
       options: {
-        recoveryToken: this.generateRecoveryToken(workspace.root, workspace.name, workspace.id),
+        // tabColor/tabTitle/tabCustomTitle on the root node are picked up
+        // by Tabby's recoverTab() and applied to the split tab itself.
+        recoveryToken: {
+          ...this.generateRecoveryToken(workspace.root, workspace.name, workspace.id, workspace.color),
+          tabTitle: workspace.name,
+          tabCustomTitle: workspace.name,
+          tabColor: workspace.color || null,
+        },
       },
     }
   }
 
-  private generateRecoveryToken(split: WorkspaceSplit, workspaceName: string, workspaceId: string): TabbyRecoveryToken {
+  private generateRecoveryToken(split: WorkspaceSplit, workspaceName: string, workspaceId: string, workspaceColor?: string): TabbyRecoveryToken {
     return {
       type: 'app:split-tab',
       orientation: split.orientation === 'horizontal' ? 'h' : 'v',
@@ -193,15 +200,19 @@ export class WorkspaceEditorService {
       workspaceId,
       children: split.children.map((child) => {
         if (isWorkspaceSplit(child)) {
-          return this.generateRecoveryToken(child, workspaceName, workspaceId)
+          return this.generateRecoveryToken(child, workspaceName, workspaceId, workspaceColor)
         }
-        return this.generatePaneToken(child, workspaceName, workspaceId)
+        return this.generatePaneToken(child, workspaceName, workspaceId, workspaceColor)
       }),
     }
   }
 
-  private generatePaneToken(pane: WorkspacePane, workspaceName: string, workspaceId: string): TabbyRecoveryToken {
+  private generatePaneToken(pane: WorkspacePane, workspaceName: string, workspaceId: string, workspaceColor?: string): TabbyRecoveryToken {
     const baseProfile = this.getProfileById(pane.profileId)
+    // Pane-level color, falls back to the workspace color so pane headers
+    // are tinted the way manually-saved split layouts look.
+    const tabColor = pane.color || workspaceColor || null
+    const tabTitle = pane.name || workspaceName
 
     if (!baseProfile) {
       return {
@@ -211,6 +222,8 @@ export class WorkspaceEditorService {
           name: this.translate.instant('Shell'),
         },
         savedState: false,
+        tabTitle,
+        tabColor,
       }
     }
 
@@ -245,7 +258,8 @@ export class WorkspaceEditorService {
           paneId: pane.id,
         },
         savedState: false,
-        tabTitle: workspaceName,
+        tabTitle,
+        tabColor,
         paneId: pane.id,
         workspaceId,
         disableDynamicTitle: true,
@@ -290,7 +304,8 @@ export class WorkspaceEditorService {
       behaviorOnSessionEnd: 'auto',
     }
 
-    // tabTitle: workspace name (what user sees)
+    // tabTitle: pane name (what user sees)
+    // tabColor: pane color or workspace color fallback
     // paneId: matching key for StartupCommandService — on the token like
     // workspaceId, and on the profile below; tabCustomTitle is left EMPTY on
     // purpose, it is the user-visible tab name, not a data channel.
@@ -299,7 +314,8 @@ export class WorkspaceEditorService {
       type: 'app:local-tab',
       profile: { ...profile, paneId: pane.id },
       savedState: false,
-      tabTitle: workspaceName,
+      tabTitle,
+      tabColor,
       paneId: pane.id,
       workspaceId,
       disableDynamicTitle: true,
@@ -414,7 +430,7 @@ export class WorkspaceEditorService {
       commands.push({
         paneId: node.id,
         command: startupCommand,
-        originalTitle: workspaceName,
+        originalTitle: node.name || workspaceName,
       })
     }
   }

@@ -77,6 +77,7 @@ export interface TabbySplitLayoutProfile {
 export interface WorkspacePane {
   id: string
   name?: string
+  color?: string
   profileId: string
   cwd?: string
   startupCommand?: string

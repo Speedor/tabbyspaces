@@ -15,6 +15,26 @@
       )
 
     .form-group
+      label {{ 'Tab Color' | tsI18n }}
+      .color-row
+        .color-trigger
+          span.dropdown-color([style.background]='pane.color')
+          input.color-input-hidden(
+            type='color',
+            [ngModel]='pane.color || "#888888"',
+            (ngModelChange)='pane.color = $event'
+          )
+          span.dropdown-chevron
+            i.fas.fa-chevron-down
+        button.clear-color-btn(
+          *ngIf='pane.color',
+          type='button',
+          (click)="pane.color = ''",
+          [title]="'Use workspace color' | tsI18n"
+        )
+          i.fas.fa-times
+
+    .form-group
       label {{ 'Profile' | tsI18n }}
       select.form-control([(ngModel)]='pane.profileId')
         option(value='') {{ '-- Select Profile --' | tsI18n }}
